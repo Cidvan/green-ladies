@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Ladies Organization</title>
+    <style>
+        /* Pormal at Modernong Disenyo */
+        :root {
+            --primary-red: #b30000; /* Sumisimbolo sa kapangyarihan at kaliwanagan */
+            --dark-red: #800000;
+            --text-dark: #333333;
+            --light-bg: #f9f9f9;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            color: var(--text-dark);
+            background-color: var(--white);
+        }
+
+        header {
+            background-color: var(--primary-red);
+            color: var(--white);
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            margin: 10px 0 0 0;
+            font-size: 1.2rem;
+            font-style: italic;
+        }
+
+        nav {
+            background-color: var(--dark-red);
+            text-align: center;
+            padding: 10px 0;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        section {
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        section:last-child {
+            border-bottom: none;
+        }
+
+        h2 {
+            color: var(--primary-red);
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            border-left: 5px solid var(--primary-red);
+            padding-left: 10px;
+        }
+
+        .mission-box {
+            background-color: var(--light-bg);
+            padding: 1.5rem;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            margin-top: 1rem;
+        }
+
+        .activity-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        @media(min-width: 768px) {
+            .activity-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .card {
+            background: var(--white);
+            border: 1px solid #e0e0e0;
+            border-top: 4px solid var(--primary-red);
+            padding: 1.5rem;
+            border-radius: 4px;
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: var(--dark-red);
+        }
+
+        .join-box {
+            background-color: #fff0f0;
+            border: 2px dashed var(--primary-red);
+            padding: 2rem;
+            text-align: center;
+            border-radius: 8px;
+        }
+
+        .join-box h3 {
+            color: var(--primary-red);
+            margin-top: 0;
+            font-size: 1.5rem;
+        }
+
+        footer {
+            background-color: var(--text-dark);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 4rem;
+        }
+
+        .placeholder-text {
+            color: #888;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>GREEN LADIES ORGANIZATION</h1>
+        <p>Lakas, Kaliwanagan, at Pagkakaisa ng mga Kababaihan</p>
+    </header>
+
+    <nav>
+        <a href="#tungkol">Tungkol sa Amin</a>
+        <a href="#aktibidad">Mga Programa</a>
+        <a href="#pagsali">Paano Sumali</a>
+        <a href="#koneksyon">Pakikipag-ugnayan</a>
+    </nav>
+
+    <div class="container">
+        
+        <section id="tungkol">
+            <h2>Tungkol sa Organisasyon</h2>
+            <p>Ang <strong>Green Ladies Organization</strong> ay isang online platform at samahan na nagpapakita ng mga adbokasiya, aktibidad, at inisyatibo para sa mga kababaihan sa komunidad. Kami ay nakatutok sa pagbibigay ng mga programang pang-livelihood at monthly operation lines upang suportahan ang bawat miyembro.</p>
+            
+            <div class="mission-box">
+                <h3>Pangunahing Layunin at Mensahe</h3>
+                <p><strong>Layunin:</strong> Mapalawak ang kaalaman at patatagin ang mga kababaihan, partikular na ang itaas ang moral ng mga kababaihan sa Dasmariñas.</p>
+                <p><strong>Aming Mensahe:</strong> Na hindi basta mahihina ang mga babae, at hindi limitasyon ang kasarian ng pagiging babae para maging mahina. May kapangyarihan at kaliwanagan ang bawat isa sa atin.</p>
+            </div>
+        </section>
+
+        <section id="aktibidad">
+            <h2>Mga Aktibidad at Proyekto</h2>
+            <p>Patuloy kaming nag-oorganisa ng mga makabuluhang programa upang mapanatiling aktibo at malakas ang aming mga miyembro.</p>
+            
+            <div class="activity-grid">
+                <div class="card">
+                    <h3>Monthly Zumba</h3>
+                    <p><strong>Kailan at Saan:</strong> Tuwing unang Linggo (First Sunday) ng buwan sa Barangay.</p>
+                    <p><strong>Sino ang Nakinabang:</strong> Bukas para sa lahat ng miyembro ng organisasyon.</p>
+                    <p><strong>Layunin at Resulta:</strong> Mapanatiling malusog at malakas ang pangangatawan. Ito ay malaking tulong sa kalusugan ng buong komunidad.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Livelihood Programs</h3>
+                    <p><strong>Detalye:</strong> Pagbibigay ng mga kasanayang pagkakakitaan at suporta sa pamamagitan ng aming monthly operation lines para sa mga kababaihan.</p>
+                    <p><strong>Status:</strong> <em>Mga karagdagang detalye at larawan ay ilalagay dito (To follow).</em></p>
+                </div>
+            </div>
+
+            <div style="margin-top: 1.5rem;">
+                <h3>Gallery at Updates</h3>
+                <p class="placeholder-text">[ Ang mga larawan, video ng proyekto, at iba pang nilalaman mula sa social media ay ilalagay rito sa lalong madaling panahon / To follow ]</p>
+            </div>
+        </section>
+
+        <section id="pagsali">
+            <h2>Maging Bahagi ng Organisasyon</h2>
+            <p>Ang samahang ito ay bukas para sa lahat ng mga kababaihan na miyembro ng komunidad na nais sumuporta, mag-volunteer, at makilahok sa aming mga adbokasiya.</p>
+
+            <div class="join-box">
+                <h3>Paano Magiging Miyembro?</h3>
+                <p>Napakadaling sumali! Ang organisasyon ay <strong>open sa lahat ng mga kababaihan</strong>.</p>
+                <p>Maaaring pumunta lamang sa ating Barangay at hanapin ang Presidente ng Green Ladies. Doon ay bibigyan kayo ng pormal na form na kailangang i-fill up upang maging ganap na kabahagi ng samahan.</p>
+            </div>
+        </section>
+
+        <section id="koneksyon">
+            <h2>Pakikipag-ugnayan</h2>
+            <p>Para sa mga katanungan, paglilinaw, o nais makipag-partner upang mas mapalakas pa ang mga kababaihan at makatulong sa ibang komunidad, maaari ninyo kaming kontakin:</p>
+            <ul>
+                <li><strong>Taong Makakausap:</strong> Lorena Secoya (President of Green Ladies in SADP1)</li>
+                <li><strong>Paraan ng Pakikipag-ugnayan:</strong> Facebook Messenger (FB Name: <strong>Lorena secoya</strong>)</li>
+                <li><strong>Contact Info / Logo:</strong> <span class="placeholder-text">To follow</span></li>
+            </ul>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; Green Ladies Organization. Ang platform na ito ay para sa pagtataguyod ng kapakanan ng mga kababaihan.</p>
+        <p style="font-size: 0.8rem; color: #ccc;">"Mas maging aktibo pa at mapalakas ang mga kababaihan at makatulong pa sa ibang komunidad."</p>
+    </footer>
+
+</body>
+</html>
