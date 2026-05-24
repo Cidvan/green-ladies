@@ -1,203 +1,165 @@
 import { useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import contactHero from "@/assets/images/gallery-partner-visit.jpg";
+import { CheckCircle2, Mail, MapPin, MessageSquare, UsersRound } from "lucide-react";
 import { motion } from "framer-motion";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import * as z from "zod";
-import { Button } from "@/components/ui/button";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Card, CardContent } from "@/components/ui/card";
-import { CheckCircle2, Mail, MapPin, Phone } from "lucide-react";
 
-const formSchema = z.object({
-  fullName: z.string().min(2, "Ang pangalan ay dapat may hindi bababa sa 2 letra."),
-  email: z.string().email("Mangyaring maglagay ng tamang email address."),
-  phone: z.string().min(10, "Ang numero ay dapat may hindi bababa sa 10 digit."),
-  message: z.string().min(10, "Mensahe ay dapat may hindi bababa sa 10 letra."),
-});
+type FormValues = {
+  fullName: string;
+  email: string;
+  phone: string;
+  interest: string;
+  message: string;
+};
 
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
 
-  const form = useForm({
-    resolver: zodResolver(formSchema),
-    defaultValues: {
-      fullName: "",
-      email: "",
-      phone: "",
-      message: "",
-    },
-  });
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
 
-  function handleSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
+    const form = new FormData(event.currentTarget);
+    const values: FormValues = {
+      fullName: String(form.get("fullName") || ""),
+      email: String(form.get("email") || ""),
+      phone: String(form.get("phone") || ""),
+      interest: String(form.get("interest") || ""),
+      message: String(form.get("message") || ""),
+    };
+
+    console.log("Green Ladies inquiry:", values);
     setSubmitted(true);
-  }
+    event.currentTarget.reset();
+  };
 
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="page-shell">
       <Navbar />
 
-      <main className="flex-grow bg-background">
-        <section className="py-16 md:py-24 bg-muted border-b border-border/40">
-          <div className="container mx-auto px-4 text-center max-w-3xl">
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="text-4xl md:text-5xl font-extrabold text-primary mb-6"
-            >
-              Makipag-ugnayan
-            </motion.h1>
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-              className="text-lg text-foreground/70"
-            >
-              May katanungan o nais sumali? Ipadala sa amin ang iyong mensahe.
-            </motion.p>
-          </div>
+      <main className="site-main">
+        <section className="page-hero with-image">
+          <img src={contactHero} alt="Green Ladies partner visit and contact section cover" />
+
+          <motion.div
+            className="site-container page-hero-content"
+            initial={{ opacity: 0, y: 26 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7 }}
+          >
+            <span className="section-eyebrow">Contact</span>
+            <h1 className="page-title">Get in touch with Green Ladies.</h1>
+            <p className="page-description">
+              Reach out for membership, participation, partnership, or questions about the organization.
+            </p>
+          </motion.div>
         </section>
 
-        <section className="py-20">
-          <div className="container mx-auto px-4 max-w-5xl">
-            <div className="grid md:grid-cols-2 gap-12 lg:gap-20">
+        <section className="site-section">
+          <div className="site-container contact-grid">
+            <motion.aside
+              className="contact-card formal-card"
+              initial={{ opacity: 0, x: -24 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-90px" }}
+              transition={{ duration: 0.6 }}
+            >
+              <h2>Contact Person</h2>
+              <p>
+                For membership and organization-related concerns, interested women may coordinate
+                with the Green Ladies president in SADP1.
+              </p>
 
-              {/* Contact Info */}
-              <motion.div
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.2 }}
-              >
-                <h2 className="text-3xl font-bold text-foreground mb-8">Aming Tanggapan</h2>
-
-                <div className="space-y-8">
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 bg-secondary text-primary rounded-lg flex items-center justify-center shrink-0">
-                      <MapPin size={24} />
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-lg mb-1">Address</h3>
-                      <p className="text-muted-foreground">Community Center, Barangay San Jose,<br />Metro Manila, Philippines</p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 bg-secondary text-primary rounded-lg flex items-center justify-center shrink-0">
-                      <Mail size={24} />
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-lg mb-1">Email</h3>
-                      <p className="text-muted-foreground">hello@greenladies.org</p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 bg-secondary text-primary rounded-lg flex items-center justify-center shrink-0">
-                      <Phone size={24} />
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-lg mb-1">Contact Number</h3>
-                      <p className="text-muted-foreground">+63 912 345 6789</p>
-                    </div>
-                  </div>
+              <div className="contact-list">
+                <div className="contact-item">
+                  <UsersRound size={20} />
+                  <span><strong>Lorena Secoya</strong>, President of Green Ladies in SADP1</span>
                 </div>
-              </motion.div>
+                <div className="contact-item">
+                  <MessageSquare size={20} />
+                  <span>Facebook/Messenger: Lorena Secoya</span>
+                </div>
+                <div className="contact-item">
+                  <MapPin size={20} />
+                  <span>Applicants may also visit the barangay and ask for the Green Ladies president.</span>
+                </div>
+                <div className="contact-item">
+                  <Mail size={20} />
+                  <span>Other official contact details: To follow</span>
+                </div>
+              </div>
+            </motion.aside>
 
-              {/* Form */}
-              <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.3 }}
-              >
-                <Card className="border-border/50 shadow-lg">
-                  <CardContent className="p-8">
-                    {submitted ? (
-                      <div className="text-center py-12">
-                        <div className="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6">
-                          <CheckCircle2 size={32} />
-                        </div>
-                        <h3 className="text-2xl font-bold text-foreground mb-4">Salamat sa iyong mensahe!</h3>
-                        <p className="text-muted-foreground mb-8">
-                          Natanggap na namin ang iyong impormasyon. Makikipag-ugnayan kami sa iyo sa lalong madaling panahon.
-                        </p>
-                        <Button onClick={() => setSubmitted(false)} variant="outline">
-                          Magpadala Muli
-                        </Button>
-                      </div>
-                    ) : (
-                      <Form {...form}>
-                        <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-6">
-                          <FormField
-                            control={form.control}
-                            name="fullName"
-                            render={({ field }) => (
-                              <FormItem>
-                                <FormLabel>Buong Pangalan</FormLabel>
-                                <FormControl>
-                                  <Input placeholder="Juan dela Cruz" {...field} />
-                                </FormControl>
-                                <FormMessage />
-                              </FormItem>
-                            )}
-                          />
-                          <FormField
-                            control={form.control}
-                            name="email"
-                            render={({ field }) => (
-                              <FormItem>
-                                <FormLabel>Email Address</FormLabel>
-                                <FormControl>
-                                  <Input placeholder="juan@example.com" type="email" {...field} />
-                                </FormControl>
-                                <FormMessage />
-                              </FormItem>
-                            )}
-                          />
-                          <FormField
-                            control={form.control}
-                            name="phone"
-                            render={({ field }) => (
-                              <FormItem>
-                                <FormLabel>Contact Number</FormLabel>
-                                <FormControl>
-                                  <Input placeholder="09XX XXX XXXX" {...field} />
-                                </FormControl>
-                                <FormMessage />
-                              </FormItem>
-                            )}
-                          />
-                          <FormField
-                            control={form.control}
-                            name="message"
-                            render={({ field }) => (
-                              <FormItem>
-                                <FormLabel>Mensahe / Dahilan ng Pagsali</FormLabel>
-                                <FormControl>
-                                  <Textarea
-                                    placeholder="Ibahagi ang iyong mensahe dito..."
-                                    className="min-h-[120px]"
-                                    {...field}
-                                  />
-                                </FormControl>
-                                <FormMessage />
-                              </FormItem>
-                            )}
-                          />
-                          <Button type="submit" className="w-full text-lg py-6" data-testid="button-submit-contact">
-                            Ipadala ang Mensahe
-                          </Button>
-                        </form>
-                      </Form>
-                    )}
-                  </CardContent>
-                </Card>
-              </motion.div>
+            <motion.section
+              className="form-card"
+              initial={{ opacity: 0, x: 24 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-90px" }}
+              transition={{ duration: 0.6 }}
+            >
+              {submitted ? (
+                <motion.div
+                  className="success-box"
+                  initial={{ opacity: 0, scale: 0.97 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.25 }}
+                >
+                  <CheckCircle2 size={42} />
+                  <h2>Thank you for your message!</h2>
+                  <p>
+                    Your inquiry has been recorded on this demo website. The form can be
+                    connected to a real database, email, or admin panel in a future phase.
+                  </p>
+                  <button type="button" className="btn btn-primary" onClick={() => setSubmitted(false)}>
+                    Send Another Message
+                  </button>
+                </motion.div>
+              ) : (
+                <form className="form-grid" onSubmit={handleSubmit}>
+                  <div className="form-row">
+                    <label htmlFor="fullName">Full Name</label>
+                    <input id="fullName" name="fullName" placeholder="Enter your full name" required />
+                  </div>
 
-            </div>
+                  <div className="form-row">
+                    <label htmlFor="email">Email Address</label>
+                    <input id="email" name="email" type="email" placeholder="name@example.com" required />
+                  </div>
+
+                  <div className="form-row">
+                    <label htmlFor="phone">Contact Number</label>
+                    <input id="phone" name="phone" placeholder="09XX XXX XXXX" required />
+                  </div>
+
+                  <div className="form-row">
+                    <label htmlFor="interest">Reason for Contacting</label>
+                    <select id="interest" name="interest" required defaultValue="">
+                      <option value="" disabled>Select one</option>
+                      <option value="membership">Membership inquiry</option>
+                      <option value="volunteer">Volunteer interest</option>
+                      <option value="programs">Program participation</option>
+                      <option value="partnership">Partnership or support</option>
+                      <option value="other">Other concern</option>
+                    </select>
+                  </div>
+
+                  <div className="form-row">
+                    <label htmlFor="message">Message</label>
+                    <textarea
+                      id="message"
+                      name="message"
+                      rows={6}
+                      placeholder="Write your message here..."
+                      required
+                    />
+                  </div>
+
+                  <button type="submit" className="btn btn-primary">
+                    Submit Inquiry
+                  </button>
+                </form>
+              )}
+            </motion.section>
           </div>
         </section>
       </main>

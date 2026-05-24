@@ -1,137 +1,100 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import aboutHero from "@/assets/images/about-hero.jpg";
+import { Eye, HeartHandshake, Lightbulb, Target } from "lucide-react";
 import { motion } from "framer-motion";
-import { Card, CardContent } from "@/components/ui/card";
-import { Target, Eye, HeartHandshake, Lightbulb } from "lucide-react";
 
 export default function AboutPage() {
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="page-shell">
       <Navbar />
 
-      <main className="flex-grow">
-        {/* Header */}
-        <section className="relative h-[50vh] min-h-[400px] flex items-center justify-center">
-          <div className="absolute inset-0 bg-black/50 z-10" />
-          <img
-            src="/src/assets/images/about-hero.png"
-            alt="About Green Ladies"
-            className="absolute inset-0 w-full h-full object-cover"
-          />
-          <div className="container relative z-20 mx-auto px-4 text-center">
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="text-4xl md:text-6xl font-extrabold text-white mb-4"
-            >
-              Tungkol Sa Amin
-            </motion.h1>
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-              className="text-xl text-white/90 max-w-2xl mx-auto"
-            >
-              Kilalanin ang samahan na nagpapalakas sa boses at kakayahan ng mga Filipina.
-            </motion.p>
-          </div>
+      <main className="site-main">
+        <section className="page-hero with-image">
+          <img src={aboutHero} alt="Green Ladies officers and members" />
+          <motion.div
+            className="site-container page-hero-content"
+            initial={{ opacity: 0, y: 26 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7 }}
+          >
+            <span className="section-eyebrow">About Green Ladies</span>
+            <h1 className="page-title">Women working together through service and community action.</h1>
+            <p className="page-description">
+              Green Ladies believes that women become stronger when they are given space to learn, participate, and support their community.
+            </p>
+          </motion.div>
         </section>
 
-        <section className="py-20 bg-background">
-          <div className="container mx-auto px-4 max-w-4xl">
+        <section className="site-section">
+          <div className="site-container split-grid">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-center mb-16"
+              className="story-card"
+              initial={{ opacity: 0, x: -28 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-90px" }}
+              transition={{ duration: 0.6 }}
             >
-              <h2 className="text-3xl font-bold text-primary mb-6">Ang Ating Kwento</h2>
-              <p className="text-lg text-foreground/80 leading-relaxed">
-                Ang Green Ladies Organization ay isang online platform at samahan na nagpapakita ng mga adbokasiya,
-                aktibidad, at inisyatibo para sa mga kababaihan sa komunidad. Nagsimula kami sa isang simpleng pangarap:
-                na magkaroon ng ligtas at masiglang espasyo kung saan ang bawat babae ay maaaring matuto, lumago, at magtulungan.
+              <h2>A steady presence in the community.</h2>
+              <p>
+                Green Ladies brings women together through livelihood programs, wellness activities,
+                and community-centered service. Its work is practical, visible, and grounded in the
+                everyday needs of women and families.
               </p>
-              <blockquote className="mt-8 border-l-4 border-accent pl-6 text-2xl font-medium text-foreground italic py-2">
-                "Hindi limitasyon ang pagiging babae para maging mahina. May kapangyarihan at kaliwanagan ang bawat isa."
+              <p>
+                At the heart of the organization is a message of strength. Being a woman is not a weakness. It is a source of care, leadership, resilience, and action.
+              </p>
+              <blockquote className="quote">
+                “Hindi basta mahihina ang kababaihan. Hindi limitasyon ang kasarian.”
               </blockquote>
             </motion.div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0 }}
-              >
-                <Card className="h-full border-border/50 hover:border-primary/30 transition-colors shadow-sm">
-                  <CardContent className="p-8">
-                    <div className="w-12 h-12 bg-secondary text-primary rounded-lg flex items-center justify-center mb-6">
-                      <Target size={24} />
-                    </div>
-                    <h3 className="text-xl font-bold text-foreground mb-3">Aming Misyon</h3>
-                    <p className="text-muted-foreground leading-relaxed">
-                      Mapalawak ang kaalaman at patatagin ang mga kababaihan sa pamamagitan ng mga programa at edukasyon.
-                    </p>
-                  </CardContent>
-                </Card>
-              </motion.div>
+            <motion.div
+              className="photo-card"
+              initial={{ opacity: 0, x: 28 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-90px" }}
+              transition={{ duration: 0.6 }}
+            >
+              <img src={aboutHero} alt="Green Ladies community event" />
+            </motion.div>
+          </div>
+        </section>
 
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.1 }}
-              >
-                <Card className="h-full border-border/50 hover:border-primary/30 transition-colors shadow-sm">
-                  <CardContent className="p-8">
-                    <div className="w-12 h-12 bg-secondary text-primary rounded-lg flex items-center justify-center mb-6">
-                      <Eye size={24} />
-                    </div>
-                    <h3 className="text-xl font-bold text-foreground mb-3">Aming Bisyon</h3>
-                    <p className="text-muted-foreground leading-relaxed">
-                      Isang komunidad kung saan ang mga kababaihan ay may boses, kakayahan, at pantay na pagkakataon na umunlad.
-                    </p>
-                  </CardContent>
-                </Card>
-              </motion.div>
+        <section className="site-section site-section-soft">
+          <div className="site-container">
+            <motion.div
+              className="section-header centered text-center"
+              initial={{ opacity: 0, y: 26 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-90px" }}
+              transition={{ duration: 0.6 }}
+            >
+              <span className="section-eyebrow">The Work Behind the Name</span>
+              <h2 className="section-title">A stronger community starts with empowered women.</h2>
+            </motion.div>
 
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.2 }}
-              >
-                <Card className="h-full border-border/50 hover:border-primary/30 transition-colors shadow-sm">
-                  <CardContent className="p-8">
-                    <div className="w-12 h-12 bg-secondary text-primary rounded-lg flex items-center justify-center mb-6">
-                      <HeartHandshake size={24} />
-                    </div>
-                    <h3 className="text-xl font-bold text-foreground mb-3">Aming Adbokasiya</h3>
-                    <p className="text-muted-foreground leading-relaxed">
-                      Isulong ang karapatan, kalusugan, at kabuhayan ng bawat Filipina sa ating lipunan.
-                    </p>
-                  </CardContent>
-                </Card>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.3 }}
-              >
-                <Card className="h-full border-border/50 hover:border-primary/30 transition-colors shadow-sm">
-                  <CardContent className="p-8">
-                    <div className="w-12 h-12 bg-secondary text-primary rounded-lg flex items-center justify-center mb-6">
-                      <Lightbulb size={24} />
-                    </div>
-                    <h3 className="text-xl font-bold text-foreground mb-3">Aming Layunin</h3>
-                    <p className="text-muted-foreground leading-relaxed">
-                      Maging isang gabay at inspirasyon sa mga kababaihan na nais gumawa ng positibong pagbabago.
-                    </p>
-                  </CardContent>
-                </Card>
-              </motion.div>
+            <div className="grid grid-4">
+              {[
+                [<Target size={24} />, "Purpose", "Create activities that help women stay involved, capable, and connected."],
+                [<Eye size={24} />, "Vision", "A community where women move with confidence, dignity, and shared responsibility."],
+                [<HeartHandshake size={24} />, "Advocacy", "Strengthen women through knowledge, participation, wellness, and service."],
+                [<Lightbulb size={24} />, "Message", "Women carry strength that should be seen, supported, and respected."],
+              ].map(([icon, title, text], index) => (
+                <motion.div
+                  key={String(title)}
+                  className="info-card formal-card"
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-90px" }}
+                  transition={{ duration: 0.5, delay: index * 0.08 }}
+                  whileHover={{ y: -6 }}
+                >
+                  <div className="info-icon">{icon}</div>
+                  <h3 className="info-title">{title}</h3>
+                  <p className="info-text">{text}</p>
+                </motion.div>
+              ))}
             </div>
           </div>
         </section>

@@ -1,45 +1,48 @@
-import { SiFacebook, SiInstagram, SiX } from "react-icons/si";
 import { Link } from "wouter";
+import { Mail, MapPin, Users } from "lucide-react";
+import { motion } from "framer-motion";
 
 export default function Footer() {
   return (
-    <footer className="bg-primary text-primary-foreground py-12 mt-auto">
-      <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8">
+    <footer className="footer">
+      <motion.div
+        className="site-container footer-grid"
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-80px" }}
+        transition={{ duration: 0.55 }}
+      >
         <div>
-          <h3 className="text-xl font-bold mb-4 text-accent">Green Ladies Organization</h3>
-          <p className="text-primary-foreground/80 max-w-sm">
-            Lakas, Kaliwanagan, at Pagkakaisa ng mga Kababaihan. Empowering Filipina women in the community through advocacy, livelihood, and health initiatives.
+          <h3 className="footer-title">Green Ladies Organization</h3>
+          <p>
+            Bringing women together through wellness, livelihood, service, and leadership. Every activity is a way to help women grow stronger and more active in the community.
           </p>
         </div>
-        
+
         <div>
-          <h4 className="text-lg font-semibold mb-4 text-accent">Quick Links</h4>
-          <ul className="space-y-2">
-            <li><Link href="/about" className="hover:text-accent transition-colors">About Us</Link></li>
-            <li><Link href="/programs" className="hover:text-accent transition-colors">Programs</Link></li>
-            <li><Link href="/membership" className="hover:text-accent transition-colors">Membership</Link></li>
-            <li><Link href="/contact" className="hover:text-accent transition-colors">Contact</Link></li>
+          <h4>Website</h4>
+          <ul className="footer-list">
+            <li><Link href="/about">About</Link></li>
+            <li><Link href="/programs">Programs</Link></li>
+            <li><Link href="/news">Updates</Link></li>
+            <li><Link href="/gallery">Gallery</Link></li>
+            <li><Link href="/membership">Membership</Link></li>
           </ul>
         </div>
-        
+
         <div>
-          <h4 className="text-lg font-semibold mb-4 text-accent">Connect With Us</h4>
-          <div className="flex items-center gap-4">
-            <a href="#" className="p-2 rounded-full bg-primary-foreground/10 hover:bg-primary-foreground/20 transition-colors" data-testid="link-facebook">
-              <SiFacebook size={20} />
-            </a>
-            <a href="#" className="p-2 rounded-full bg-primary-foreground/10 hover:bg-primary-foreground/20 transition-colors" data-testid="link-instagram">
-              <SiInstagram size={20} />
-            </a>
-            <a href="#" className="p-2 rounded-full bg-primary-foreground/10 hover:bg-primary-foreground/20 transition-colors" data-testid="link-twitter">
-              <SiX size={20} />
-            </a>
-          </div>
+          <h4>Contact</h4>
+          <ul className="footer-list">
+            <li><MapPin size={16} /> Barangay-based organization in SADP1</li>
+            <li><Users size={16} /> Contact person: Lorena Secoya, Green Ladies president</li>
+            <li><Mail size={16} /> Other official contact details: To follow</li>
+          </ul>
         </div>
-      </div>
-      
-      <div className="container mx-auto px-4 mt-8 pt-8 border-t border-primary-foreground/20 text-center text-primary-foreground/60 text-sm">
-        &copy; {new Date().getFullYear()} Green Ladies Organization. All rights reserved.
+      </motion.div>
+
+      <div className="site-container footer-bottom">
+        <span>&copy; {new Date().getFullYear()} Green Ladies Organization. All rights reserved.</span>
+        <span>Service-learning website project</span>
       </div>
     </footer>
   );

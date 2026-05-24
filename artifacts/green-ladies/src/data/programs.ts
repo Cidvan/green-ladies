@@ -1,35 +1,74 @@
-const programs = [
+import programHealth from "@/assets/images/program-health.jpg";
+import programLivelihood from "@/assets/images/program-livelihood.jpg";
+import programOutreach from "@/assets/images/program-outreach.jpg";
+import programZumba from "@/assets/images/program-zumba.jpg";
+
+export type Program = {
+  id: string;
+  title: string;
+  description: string;
+  date: string;
+  category: string;
+  image: string;
+  impact: string[];
+};
+
+const programs: Program[] = [
   {
-    id: "zumba",
+    id: "monthly-zumba",
     title: "Monthly Zumba",
-    description: "Stay active and healthy while bonding with fellow community members. Open to all ages.",
-    date: "Every Last Saturday of the Month",
-    category: "Fitness & Health",
-    image: "/src/assets/images/program-zumba.png",
+    description:
+      "A regular wellness activity that brings members together through movement, energy, and shared discipline.",
+    date: "Every First Sunday of the Month",
+    category: "Health & Wellness",
+    image: programZumba,
+    impact: [
+      "Promotes physical health",
+      "Keeps members active and consistent",
+      "Builds stronger bonds among members",
+    ],
   },
   {
-    id: "livelihood",
-    title: "Livelihood Training",
-    description: "Empowering women with practical skills for income generation, from crafting to basic business management.",
-    date: "Bi-monthly Workshops",
-    category: "Skills & Education",
-    image: "/src/assets/images/program-livelihood.png",
+    id: "livelihood-programs",
+    title: "Livelihood Programs",
+    description:
+      "Hands-on learning activities that help women gain practical skills and confidence for everyday opportunities.",
+    date: "Community-Based Activities",
+    category: "Livelihood",
+    image: programLivelihood,
+    impact: [
+      "Expands women’s knowledge",
+      "Strengthens practical skills",
+      "Encourages confidence through learning",
+    ],
   },
   {
-    id: "outreach",
-    title: "Community Outreach",
-    description: "Extending a helping hand to neighbors in need through charity drives and relief operations.",
-    date: "Quarterly Initiatives",
-    category: "Charity",
-    image: "/src/assets/images/program-outreach.png",
+    id: "monthly-operation-lines",
+    title: "Community Wellness Support",
+    description:
+      "Organized support efforts that connect care, service, and participation for women and families.",
+    date: "Monthly Community Support",
+    category: "Community Support",
+    image: programHealth,
+    impact: [
+      "Supports women and families",
+      "Encourages active service",
+      "Strengthens the organization’s presence",
+    ],
   },
   {
-    id: "health",
-    title: "Health & Wellness",
-    description: "Medical missions and health seminars focusing on women's well-being and preventive care.",
-    date: "Annual Medical Mission",
-    category: "Wellness",
-    image: "/src/assets/images/program-health.png",
+    id: "community-partnership",
+    title: "Outreach and Partnerships",
+    description:
+      "Collaborative activities with barangay leaders, schools, and partners to extend the organization’s reach.",
+    date: "As Scheduled",
+    category: "Outreach",
+    image: programOutreach,
+    impact: [
+      "Builds stronger community ties",
+      "Encourages volunteer participation",
+      "Helps reach more people",
+    ],
   },
 ];
 
