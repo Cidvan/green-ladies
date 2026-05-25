@@ -1,6 +1,7 @@
 import { Link } from "wouter";
 import { Mail, MapPin, Users } from "lucide-react";
 import { motion } from "framer-motion";
+import { FaFacebook } from "react-icons/fa";
 
 export default function Footer() {
   return (
@@ -30,14 +31,39 @@ export default function Footer() {
           </ul>
         </div>
 
-        <div>
-          <h4>Contact</h4>
-          <ul className="footer-list">
-            <li><MapPin size={16} /> Barangay-based organization in SADP1</li>
-            <li><Users size={16} /> Contact person: Lorena Secoya, Green Ladies president</li>
-            <li><Mail size={16} /> Other official contact details: To follow</li>
-          </ul>
-        </div>
+<div>
+  <h4>Contact</h4>
+
+  <ul className="footer-list">
+    <li>
+      <MapPin size={16} />
+      Barangay-based organization in SADP1
+    </li>
+
+    <li>
+      <Users size={16} />
+      Contact person: Lorena Secoya, Green Ladies president
+    </li>
+
+    <li>
+      <Mail size={16} />
+      <a href="mailto:dasmarinascitygreenladies@gmail.com">
+        dasmarinascitygreenladies@gmail.com
+      </a>
+    </li>
+
+<li>
+  <FaFacebook size={16} />
+  <a
+    href="https://www.facebook.com/profile.php?id=100064372164798"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Green Ladies Official Facebook Page
+  </a>
+</li>
+  </ul>
+</div>
       </motion.div>
 
       <div className="site-container footer-bottom">

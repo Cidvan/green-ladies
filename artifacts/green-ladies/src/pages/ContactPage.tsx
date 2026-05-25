@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import contactHero from "@/assets/images/gallery-partner-visit.jpg";
 import { CheckCircle2, Mail, MapPin, MessageSquare, UsersRound } from "lucide-react";
 import { motion } from "framer-motion";
+import { FaFacebook } from "react-icons/fa";
 
 type FormValues = {
   fullName: string;
@@ -70,24 +71,45 @@ export default function ContactPage() {
                 with the Green Ladies president in SADP1.
               </p>
 
-              <div className="contact-list">
-                <div className="contact-item">
-                  <UsersRound size={20} />
-                  <span><strong>Lorena Secoya</strong>, President of Green Ladies in SADP1</span>
-                </div>
-                <div className="contact-item">
-                  <MessageSquare size={20} />
-                  <span>Facebook/Messenger: Lorena Secoya</span>
-                </div>
-                <div className="contact-item">
-                  <MapPin size={20} />
-                  <span>Applicants may also visit the barangay and ask for the Green Ladies president.</span>
-                </div>
-                <div className="contact-item">
-                  <Mail size={20} />
-                  <span>Other official contact details: To follow</span>
-                </div>
-              </div>
+<div className="contact-list">
+  <div className="contact-item">
+    <UsersRound size={20} />
+    <span><strong>Lorena Secoya</strong>, President of Green Ladies in SADP1</span>
+  </div>
+
+  <div className="contact-item">
+    <FaFacebook size={20} />
+    <span>
+      Facebook:{" "}
+      <a
+        href="https://www.facebook.com/profile.php?id=100064372164798"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Green Ladies Official Page
+      </a>
+    </span>
+  </div>
+
+  <div className="contact-item">
+    <MapPin size={20} />
+    <span>
+      Applicants may also visit the barangay and ask for the Green Ladies president.
+    </span>
+  </div>
+
+  <div className="contact-item">
+    <Mail size={20} />
+    <span>
+      Gmail:{" "}
+      <a href="mailto:dasmarinascitygreenladies@gmail.com">
+        dasmarinascitygreenladies@gmail.com
+      </a>
+    </span>
+  </div>
+</div>
+
+
             </motion.aside>
 
             <motion.section
